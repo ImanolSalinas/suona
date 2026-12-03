@@ -1,0 +1,17 @@
+{
+  "name": "Suona",
+  "short_name": "Suona",
+  "description": "Estudio de grabación en La Plata. We bring your music to life.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F9F8F4",
+  "theme_color": "#F9F8F4",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/brand/mark-black.png",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
