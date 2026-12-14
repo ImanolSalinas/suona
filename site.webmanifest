@@ -1,7 +1,7 @@
 {
   "name": "Suona",
   "short_name": "Suona",
-  "description": "Estudio de grabación en La Plata. We bring your music to life.",
+  "description": "Estudio de grabación en La Plata. Un espacio para crear.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F9F8F4",

@@ -272,15 +272,16 @@ h1 {
   font-size: clamp(3.4rem, 7.4vw, 6.6rem);
 }
 
-h1 span {
+h1 > span {
   display: block;
   width: fit-content;
 }
 
 h1 .hl {
-  margin: 0.06em 0;
+  display: inline;
   padding: 0.02em 0.08em 0.04em;
   background: var(--yellow);
+  box-decoration-break: clone;
 }
 
 h2 {
@@ -631,6 +632,11 @@ h3 {
 .field textarea {
   resize: vertical;
   min-height: 8rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: color-mix(in srgb, var(--paper) 62%, transparent);
 }
 
 .field input:user-invalid,

@@ -69,10 +69,6 @@
     sections.forEach((section) => spy.observe(section));
   }
 
-  document.querySelectorAll(".wa-link").forEach((link) => {
-    if (phone) link.href = `https://wa.me/${phone}`;
-  });
-
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -83,13 +79,10 @@
     }
 
     const data = new FormData(form);
-    const text = [
-      "Hola Suona, quiero reservar una sesión.",
-      `Soy ${data.get("nombre")}.`,
-      `Necesito: ${data.get("proyecto")}.`,
-      String(data.get("mensaje") || "").trim()
-    ].filter(Boolean).join(" ");
-
+    const nombre = String(data.get("nombre") || "").trim();
+    const servicio = String(data.get("proyecto") || "").trim();
+    const proyecto = String(data.get("mensaje") || "").trim().replace(/[.]+$/, "");
+    const text = `¡Hola! Mi nombre es ${nombre}.\n\nEstoy interesado en: ${servicio}.\n\nMi proyecto: ${proyecto}.`;
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
     const opened = window.open(url, "_blank", "noopener,noreferrer");
     if (!opened) window.location.assign(url);
