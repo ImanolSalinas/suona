@@ -275,13 +275,20 @@ h1 {
 h1 > span {
   display: block;
   width: fit-content;
+  line-height: 1.02;
+  padding-block: 0.04em;
+}
+
+h1 > span + span {
+  margin-top: 0.12em;
 }
 
 h1 .hl {
   display: inline;
-  padding: 0.02em 0.08em 0.04em;
+  padding: 0 0.05em;
   background: var(--yellow);
   box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 h2 {
@@ -348,21 +355,11 @@ h3 {
   margin: 0;
 }
 
-.hero-figure > img:first-child {
+.hero-figure > img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 1.4rem;
-}
-
-.sticker {
-  position: absolute;
-  left: -8%;
-  bottom: -6%;
-  width: min(46%, 230px);
-  filter: drop-shadow(0 16px 24px color-mix(in srgb, var(--ink) 28%, transparent));
-  transform: rotate(-8deg);
-  pointer-events: none;
 }
 
 .marquee {
@@ -526,7 +523,6 @@ h3 {
 }
 
 .shot-sala img,
-.shot-angulo img,
 .shot-teclas img {
   aspect-ratio: 3 / 4;
 }
@@ -653,7 +649,7 @@ h3 {
 
 .site-footer {
   position: relative;
-  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) max(5.5rem, calc(env(safe-area-inset-bottom) + 4.75rem));
   background:
     linear-gradient(color-mix(in srgb, var(--ink) 78%, transparent), color-mix(in srgb, var(--ink) 88%, black)),
     url("assets/brand/grain.jpg") center / 540px;
@@ -722,18 +718,18 @@ h3 {
 @media (min-width: 800px) {
   .gallery {
     grid-template-columns: 0.9fr 1.15fr 0.95fr;
-    grid-template-rows: 16rem 17rem 22rem;
+    grid-template-rows: 15.5rem 16rem 18rem;
     grid-template-areas:
       "sala sesion sesion"
-      "sala piano detalle"
-      "angulo angulo teclas";
+      "sala piano cadena"
+      "teclas libre libre";
   }
 
   .shot-sala { grid-area: sala; }
   .shot-sesion { grid-area: sesion; }
   .shot-piano { grid-area: piano; }
-  .shot-detalle { grid-area: detalle; }
-  .shot-angulo { grid-area: angulo; }
+  .shot-detalle { grid-area: cadena; }
+  .shot-libre { grid-area: libre; }
   .shot-teclas { grid-area: teclas; }
 
   .shot {
@@ -770,12 +766,6 @@ h3 {
 
   .hero-figure {
     order: -1;
-  }
-
-  .sticker {
-    left: 4%;
-    bottom: -4%;
-    width: min(34%, 160px);
   }
 }
 
@@ -840,6 +830,49 @@ h3 {
   }
 }
 
+.wa-float {
+  position: fixed;
+  z-index: 35;
+  right: max(0.9rem, env(safe-area-inset-right));
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 18px color-mix(in srgb, #128c4a 32%, transparent);
+}
+
+.wa-float svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.wa-float:hover,
+.wa-float:focus-visible {
+  transform: translateY(-2px);
+}
+
+body:has(#lightbox[open]) .wa-float {
+  visibility: hidden;
+}
+
+@media (max-width: 760px) {
+  .wa-float {
+    width: 2.75rem;
+    height: 2.75rem;
+    right: max(0.7rem, env(safe-area-inset-right));
+    bottom: max(0.7rem, env(safe-area-inset-bottom));
+  }
+
+  .wa-float svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -848,8 +881,14 @@ h3 {
 
   .btn,
   .shot img,
+  .wa-float,
   #site-nav {
     transition: none;
+  }
+
+  .wa-float:hover,
+  .wa-float:focus-visible {
+    transform: none;
   }
 
   .shot button:hover img {
@@ -880,7 +919,7 @@ h3 {
   .hero-actions,
   .contact-form,
   .shot-zoom,
-  .sticker {
+  .wa-float {
     display: none;
   }
 

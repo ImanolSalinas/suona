@@ -1,3 +1,10 @@
 .DS_Store
 OUTPUT/
 *.zip
+
+# Fotos originales de cámara. El sitio publica las versiones optimizadas.
+assets/photos/1.JPG
+assets/photos/LA CADENA.JPG
+assets/photos/PIANO EN SALA.JPG
+assets/photos/SALA DE CONTROL.JPG
+assets/photos/SESION DE MEZCLA.JPG
