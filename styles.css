@@ -836,19 +836,32 @@ h3 {
   z-index: 35;
   right: max(0.9rem, env(safe-area-inset-right));
   bottom: max(0.9rem, env(safe-area-inset-bottom));
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   width: 3rem;
   height: 3rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  max-width: 3rem;
+  max-height: 3rem;
+  padding: 0;
+  overflow: hidden;
   border-radius: 50%;
   background: #25d366;
   color: #fff;
+  line-height: 0;
   box-shadow: 0 8px 18px color-mix(in srgb, #128c4a 32%, transparent);
 }
 
 .wa-float svg {
+  display: block;
   width: 1.55rem;
   height: 1.55rem;
+  max-width: 1.55rem;
+  max-height: 1.55rem;
+  flex: none;
 }
 
 .wa-float:hover,
